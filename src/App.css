@@ -1,0 +1,43 @@
+.app {
+  min-height: 100vh;
+  position: relative;
+}
+
+.app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(198, 247, 0, 0.06), transparent),
+    radial-gradient(ellipse 40% 30% at 100% 50%, rgba(198, 247, 0, 0.03), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* SocialFi grid — 5 cards, 3+2 layout on desktop */
+.social-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (min-width: 1025px) {
+  .social-grid > :nth-child(4) {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .social-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+}

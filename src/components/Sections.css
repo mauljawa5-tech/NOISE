@@ -1,0 +1,597 @@
+.section-alt {
+  background: linear-gradient(180deg, transparent 0%, rgba(198, 247, 0, 0.02) 50%, transparent 100%);
+}
+
+.section-header {
+  margin-bottom: 48px;
+  max-width: 640px;
+}
+
+.section-glow-left {
+  width: 400px;
+  height: 400px;
+  top: 20%;
+  left: -10%;
+  opacity: 0.08;
+}
+
+.section-glow-right {
+  width: 360px;
+  height: 360px;
+  top: 30%;
+  right: -8%;
+  opacity: 0.08;
+}
+
+/* Attention flow */
+.pillars {
+  margin-bottom: 48px;
+}
+
+.pillar-card h3 {
+  font-size: 1.2rem;
+}
+
+.attention-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 32px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.flow-node {
+  padding: 16px 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  text-align: center;
+  min-width: 160px;
+}
+
+.flow-node.primary {
+  border-color: var(--border-primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 30px var(--primary-glow);
+}
+
+.flow-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.flow-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.flow-node.primary .flow-value {
+  color: var(--primary);
+}
+
+.flow-arrow {
+  color: var(--primary);
+  font-size: 1.25rem;
+  opacity: 0.6;
+}
+
+/* AI hologram */
+.split-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hologram-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+
+.holo-ring {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 1px solid var(--border-primary);
+  box-shadow:
+    0 0 40px var(--primary-glow),
+    inset 0 0 40px var(--primary-soft);
+  animation: holoSpin 12s linear infinite;
+}
+
+.holo-ring::before {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border: 1px dashed rgba(198, 247, 0, 0.3);
+  animation: holoSpin 8s linear infinite reverse;
+}
+
+@keyframes holoSpin {
+  to { transform: rotate(360deg); }
+}
+
+.holo-core {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: rgba(10, 10, 10, 0.85);
+  border: 1px solid var(--border-primary);
+  backdrop-filter: blur(12px);
+  min-width: 220px;
+}
+
+.holo-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.holo-list {
+  margin-top: 16px;
+  text-align: left;
+}
+
+.holo-list li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  padding-left: 14px;
+  position: relative;
+}
+
+.holo-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+  transform: translateY(-50%);
+}
+
+.holo-list li:last-child {
+  border-bottom: none;
+}
+
+/* Marketplace feature band */
+.feature-band {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.feature-band-item {
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  transition: border-color 0.3s;
+}
+
+.feature-band-item:hover {
+  border-color: var(--border-primary);
+}
+
+.band-num {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  opacity: 0.5;
+}
+
+.feature-band-item h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.feature-band-item p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Token utility */
+.utility-grid {
+  margin-bottom: 40px;
+}
+
+.utility-grid .utility-card:last-child {
+  grid-column: span 1;
+}
+
+@media (min-width: 1025px) {
+  .utility-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .utility-grid .utility-card:nth-child(4),
+  .utility-grid .utility-card:nth-child(5) {
+    /* center last two on wide screens if needed - keep natural flow */
+  }
+}
+
+.utility-list {
+  margin-top: 12px;
+}
+
+.utility-list li {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding: 6px 0 6px 16px;
+  position: relative;
+}
+
+.utility-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-size: 0.75rem;
+}
+
+.tokenomics-panel {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 32px;
+  padding: 36px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-primary);
+  background:
+    radial-gradient(ellipse at top left, var(--primary-soft), transparent 50%),
+    var(--bg-card);
+}
+
+.tokenomics-meta h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin-bottom: 24px;
+}
+
+.token-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.token-facts .fact-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.token-facts .fact-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.allocation h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin-bottom: 20px;
+  color: var(--text-muted);
+}
+
+.alloc-row {
+  margin-bottom: 16px;
+}
+
+.alloc-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.alloc-pct {
+  color: var(--primary);
+  font-weight: 600;
+  font-family: var(--font-display);
+}
+
+.alloc-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.alloc-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease;
+  box-shadow: 0 0 10px rgba(198, 247, 0, 0.3);
+}
+
+/* Roadmap */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.roadmap-card {
+  position: relative;
+}
+
+.roadmap-index {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  opacity: 0.12;
+}
+
+.roadmap-phase {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.roadmap-card h3 {
+  margin-bottom: 16px;
+}
+
+.roadmap-card ul li {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding: 6px 0 6px 14px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+
+.roadmap-card ul li:last-child {
+  border-bottom: none;
+}
+
+.roadmap-card ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* DAO */
+.dao-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.dao-card .card-icon {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+/* Journey */
+.journey {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.journey-step {
+  text-align: center;
+  padding: 8px;
+}
+
+.journey-icon-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.journey-icon {
+  margin: 0 auto 0;
+  position: relative;
+  z-index: 1;
+}
+
+.journey-line {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 28px);
+  width: calc(100% + 16px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-primary), transparent);
+}
+
+.journey-num {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.1em;
+}
+
+.journey-step h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin: 8px 0 6px;
+}
+
+.journey-step p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.cta-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding: 36px 40px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-primary);
+  background:
+    radial-gradient(ellipse at right, var(--primary-dim), transparent 60%),
+    var(--bg-card);
+}
+
+.cta-banner h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.cta-banner p {
+  color: var(--text-muted);
+}
+
+.cta-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Vision */
+.vision-section {
+  text-align: center;
+  padding: 120px 0;
+  overflow: hidden;
+}
+
+.vision-glow {
+  width: 600px;
+  height: 600px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.1;
+}
+
+.vision-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.vision-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+.vision-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.vision-lines p {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+.vision-tagline {
+  margin-top: 40px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .roadmap-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .journey {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .journey-line {
+    display: none;
+  }
+
+  .feature-band {
+    grid-template-columns: 1fr;
+  }
+
+  .split-header {
+    grid-template-columns: 1fr;
+  }
+
+  .tokenomics-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .journey {
+    grid-template-columns: 1fr;
+  }
+
+  .attention-flow {
+    flex-direction: column;
+  }
+
+  .flow-arrow {
+    transform: rotate(90deg);
+  }
+
+  .cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px;
+  }
+}

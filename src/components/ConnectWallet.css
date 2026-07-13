@@ -1,0 +1,92 @@
+.connect-wallet {
+  display: inline-flex;
+  align-items: center;
+}
+
+.connect-btn {
+  padding: 10px 20px !important;
+  font-size: 0.875rem !important;
+}
+
+.connect-connected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.connect-chain {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-primary);
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.connect-chain:hover {
+  background: var(--primary-dim);
+  border-color: var(--primary);
+}
+
+.connect-chain img {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.chain-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.chain-name {
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.connect-account {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.connect-btn-warn {
+  border-color: #ff6b6b !important;
+  color: #ff6b6b !important;
+}
+
+.connect-wallet-hero .connect-btn {
+  padding: 14px 28px !important;
+  font-size: 0.95rem !important;
+}
+
+.connect-wallet-banner .connect-btn {
+  padding: 14px 28px !important;
+  font-size: 0.95rem !important;
+}
+
+@media (max-width: 640px) {
+  .connect-chain .chain-name {
+    display: none;
+  }
+
+  .connect-account {
+    max-width: 140px;
+  }
+}
+
+/* RainbowKit modal theming hooks */
+[data-rk] {
+  --rk-colors-accentColor: #c6f700 !important;
+  --rk-colors-accentColorForeground: #000 !important;
+}

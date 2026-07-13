@@ -1,0 +1,47 @@
+.waveform {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.wave-bar {
+  flex: 1;
+  max-width: 6px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--primary) 0%,
+    rgba(198, 247, 0, 0.4) 100%
+  );
+  border-radius: 4px;
+  transform-origin: center;
+  transform: scaleY(0.3);
+  box-shadow: 0 0 8px rgba(198, 247, 0, 0.25);
+}
+
+.waveform-hero {
+  max-width: 520px;
+  margin: 40px auto 0;
+  opacity: 0.9;
+}
+
+.waveform-inline {
+  max-width: 200px;
+  height: 36px !important;
+  gap: 2px;
+}
+
+.waveform-inline .wave-bar {
+  max-width: 3px;
+  box-shadow: none;
+}
+
+.waveform-footer {
+  max-width: 280px;
+  opacity: 0.5;
+  margin: 0;
+}
