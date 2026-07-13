@@ -6,7 +6,8 @@ import {
   Headphones,
   Shield,
 } from 'lucide-react'
-import { useReveal } from '../hooks/useReveal'
+import { motion } from 'framer-motion'
+import { MotionItem, MotionStagger, fadeUp } from './Motion'
 import './Sections.css'
 
 const items = [
@@ -18,56 +19,70 @@ const items = [
   { icon: Shield, title: 'Media Rights', desc: 'Podcast assets, voice collectibles, and licensed media.' },
 ]
 
-export default function Marketplace() {
-  const { ref, className } = useReveal()
+const band = [
+  {
+    num: '01',
+    title: 'NOISE Marketplace',
+    desc: 'Music NFTs · Podcast assets · Voice collectibles · Media rights',
+  },
+  {
+    num: '02',
+    title: 'NOISE Radio Network',
+    desc: 'Community channels · Creator stations · Tokenized streaming rewards',
+  },
+  {
+    num: '03',
+    title: 'NOISE ID',
+    desc: 'Reputation · Creator history · Audience ownership · Achievements',
+  },
+]
 
+export default function Marketplace() {
   return (
     <section id="marketplace" className="section section-alt">
-      <div className={`container ${className}`} ref={ref}>
-        <div className="section-header">
+      <div className="container">
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.65 }}
+        >
           <span className="section-label">04 · Digital Sound Economy</span>
           <h2 className="section-title">NFT Audio Marketplace</h2>
           <p className="section-subtitle">
             Blockchain ownership for digital sound. Every track, podcast clip,
             and voice asset can become a tradable piece of culture.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid-3">
+        <MotionStagger className="grid-3">
           {items.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="card">
-              <div className="card-icon">
-                <Icon size={22} strokeWidth={1.75} />
-              </div>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </div>
+            <MotionItem key={title} variants={fadeUp}>
+              <motion.div className="card" whileHover={{ y: -6 }}>
+                <div className="card-icon">
+                  <Icon size={22} strokeWidth={1.75} />
+                </div>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </motion.div>
+            </MotionItem>
           ))}
-        </div>
+        </MotionStagger>
 
-        <div className="feature-band">
-          <div className="feature-band-item">
-            <span className="band-num">01</span>
-            <div>
-              <h4>NOISE Marketplace</h4>
-              <p>Music NFTs · Podcast assets · Voice collectibles · Media rights</p>
-            </div>
-          </div>
-          <div className="feature-band-item">
-            <span className="band-num">02</span>
-            <div>
-              <h4>NOISE Radio Network</h4>
-              <p>Community channels · Creator stations · Tokenized streaming rewards</p>
-            </div>
-          </div>
-          <div className="feature-band-item">
-            <span className="band-num">03</span>
-            <div>
-              <h4>NOISE ID</h4>
-              <p>Reputation · Creator history · Audience ownership · Achievements</p>
-            </div>
-          </div>
-        </div>
+        <MotionStagger className="feature-band" fast>
+          {band.map((b) => (
+            <MotionItem key={b.num} variants={fadeUp}>
+              <div className="feature-band-item">
+                <span className="band-num">{b.num}</span>
+                <div>
+                  <h4>{b.title}</h4>
+                  <p>{b.desc}</p>
+                </div>
+              </div>
+            </MotionItem>
+          ))}
+        </MotionStagger>
       </div>
     </section>
   )

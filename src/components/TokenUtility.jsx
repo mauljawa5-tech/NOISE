@@ -6,7 +6,8 @@ import {
   ShoppingBag,
   PieChart,
 } from 'lucide-react'
-import { useReveal } from '../hooks/useReveal'
+import { motion } from 'framer-motion'
+import { MotionItem, MotionStagger, fadeUp } from './Motion'
 import './Sections.css'
 
 const utilities = [
@@ -46,38 +47,50 @@ const allocation = [
 ]
 
 export default function TokenUtility() {
-  const { ref, className } = useReveal()
-
   return (
     <section id="token" className="section">
       <div className="glow-orb glow-orb-primary section-glow-right" />
-      <div className={`container ${className}`} ref={ref}>
-        <div className="section-header">
+      <div className="container">
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.65 }}
+        >
           <span className="section-label">$NOISE Token</span>
           <h2 className="section-title">Utility Powering Attention</h2>
           <p className="section-subtitle">
             $NOISE is the native utility token of the Attention Economy —
             rewards, governance, premium access, and marketplace settlement.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid-3 utility-grid">
+        <MotionStagger className="grid-3 utility-grid">
           {utilities.map(({ icon: Icon, title, items }) => (
-            <div key={title} className="card utility-card">
-              <div className="card-icon">
-                <Icon size={22} strokeWidth={1.75} />
-              </div>
-              <h3>{title}</h3>
-              <ul className="utility-list">
-                {items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+            <MotionItem key={title} variants={fadeUp}>
+              <motion.div className="card utility-card" whileHover={{ y: -6 }}>
+                <div className="card-icon">
+                  <Icon size={22} strokeWidth={1.75} />
+                </div>
+                <h3>{title}</h3>
+                <ul className="utility-list">
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </motion.div>
+            </MotionItem>
           ))}
-        </div>
+        </MotionStagger>
 
-        <div className="tokenomics-panel">
+        <motion.div
+          className="tokenomics-panel"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.75 }}
+        >
           <div className="tokenomics-meta">
             <div className="card-icon" style={{ marginBottom: 20 }}>
               <PieChart size={22} strokeWidth={1.75} />
@@ -105,22 +118,26 @@ export default function TokenUtility() {
 
           <div className="allocation">
             <h4>Allocation</h4>
-            {allocation.map(({ label, pct, color }) => (
+            {allocation.map(({ label, pct, color }, i) => (
               <div key={label} className="alloc-row">
                 <div className="alloc-info">
                   <span>{label}</span>
                   <span className="alloc-pct">{pct}%</span>
                 </div>
                 <div className="alloc-bar">
-                  <div
+                  <motion.div
                     className="alloc-fill"
-                    style={{ width: `${pct}%`, background: color }}
+                    style={{ background: color }}
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${pct}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: 0.1 * i, ease: [0.22, 1, 0.36, 1] }}
                   />
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

@@ -1,37 +1,59 @@
 # $NOISE — The Attention Economy Protocol
 
-Futuristic Web3 landing page for **$NOISE**, the decentralized attention economy.
+Futuristic Web3 landing page for **$NOISE** with real wallet connect, heavy motion, and English UI.
 
 ## Stack
 
 - React + Vite
-- Lucide icons
-- Custom CSS (neon green `#C6F700` + black cyber aesthetic)
+- RainbowKit + wagmi + viem (wallet connect)
+- Framer Motion (section animations)
+- Canvas particle field + audio waveforms
+- Primary color `#C6F700`
 
-## Run
+## Setup
 
 ```bash
 npm install
+cp .env.example .env
+# set VITE_WALLETCONNECT_PROJECT_ID from https://cloud.walletconnect.com
 npm run dev
 ```
 
-## Build
+## Wallet Connect
 
-```bash
-npm run build
-npm run preview
+- **MetaMask / injected** works out of the box
+- **WalletConnect / Coinbase / mobile** need a free project ID:
+
+```env
+VITE_WALLETCONNECT_PROJECT_ID=your_project_id
 ```
 
-## Sections
+Default networks: **Base**, **Ethereum**, **Sepolia**.
 
-- Hero — *Your Attention Has Value.*
-- Attention Economy
-- CreatorFi Protocol
-- Social Attention Network
-- AI Media Layer
-- NFT Audio Marketplace
-- Token Utility & Tokenomics
-- Roadmap
-- Community Media DAO
-- User Journey / Community
-- Vision
+Optional Robinhood Chain (when RPC is public):
+
+```env
+VITE_ROBINHOOD_CHAIN_ID=...
+VITE_ROBINHOOD_RPC_URL=https://...
+VITE_ROBINHOOD_EXPLORER=https://...
+```
+
+## Deploy (Vercel)
+
+```bash
+npm i -g vercel
+vercel
+```
+
+Or connect the GitHub repo in the Vercel dashboard and set env vars there.
+
+Build command: `npm run build`  
+Output: `dist`
+
+## Scripts
+
+```bash
+npm run dev      # local
+npm run build    # production
+npm run preview  # preview dist
+```

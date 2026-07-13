@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="$NOISE">
+  <defs>
+    <linearGradient id="noiseGlow" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C6F700"/>
+      <stop offset="1" stop-color="#E8FF6B"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Rounded app tile -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0A0A0A"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="url(#noiseGlow)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Concentric signal rings -->
+  <circle cx="32" cy="32" r="22" stroke="#C6F700" stroke-opacity="0.12" stroke-width="1"/>
+  <circle cx="32" cy="32" r="16" stroke="#C6F700" stroke-opacity="0.18" stroke-width="1"/>
+  <!-- Audio waveform bars -->
+  <g filter="url(#softGlow)" stroke-linecap="round" stroke="url(#noiseGlow)" stroke-width="3.5">
+    <line x1="16" y1="38" x2="16" y2="26"/>
+    <line x1="23" y1="42" x2="23" y2="22"/>
+    <line x1="30" y1="44" x2="30" y2="20"/>
+    <line x1="37" y1="40" x2="37" y2="24"/>
+    <line x1="44" y1="36" x2="44" y2="28"/>
+    <line x1="51" y1="34" x2="51" y2="30"/>
+  </g>
+  <!-- Subtle node / attention core -->
+  <circle cx="32" cy="32" r="2.2" fill="#C6F700"/>
+</svg>

@@ -102,12 +102,13 @@ export function MotionDiv({
   )
 }
 
-export function MotionStagger({ children, className = '', fast = false }) {
+export function MotionStagger({ children, className = '', fast = false, style }) {
   const reduce = useReducedMotion()
 
   return (
     <motion.div
       className={className}
+      style={style}
       initial={reduce ? false : 'hidden'}
       whileInView="show"
       viewport={{ once: true, amount: 0.1 }}

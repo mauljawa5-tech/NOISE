@@ -14,9 +14,15 @@
   z-index: 0;
 }
 
+main,
+.navbar,
+.footer {
+  position: relative;
+  z-index: 2;
+}
+
 main {
   position: relative;
-  z-index: 1;
 }
 
 /* SocialFi grid — 5 cards, 3+2 layout on desktop */

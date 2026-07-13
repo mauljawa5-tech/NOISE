@@ -6,8 +6,9 @@ import {
   BarChart3,
   Mic2,
 } from 'lucide-react'
-import { useReveal } from '../hooks/useReveal'
+import { motion } from 'framer-motion'
 import Waveform from './Waveform'
+import { MotionItem, MotionStagger, fadeUp } from './Motion'
 import './Sections.css'
 
 const aiFeatures = [
@@ -20,25 +21,35 @@ const aiFeatures = [
 ]
 
 export default function AIMedia() {
-  const { ref, className } = useReveal()
-
   return (
     <section id="ai" className="section">
-      <div className={`container ${className}`} ref={ref}>
+      <div className="container">
         <div className="split-header">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: -36 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
             <span className="section-label">03 · AI Media Layer</span>
             <h2 className="section-title">AI That Amplifies Creativity</h2>
             <p className="section-subtitle">
               NOISE integrates AI so creators produce more, reach further, and
               optimize every release — from voice to full media pipelines.
             </p>
-          </div>
-          <div className="hologram-panel">
+          </motion.div>
+
+          <motion.div
+            className="hologram-panel"
+            initial={{ opacity: 0, scale: 0.88 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="holo-ring" />
             <div className="holo-core">
               <span className="holo-tag">NOISE AI Studio</span>
-              <Waveform bars={24} height={48} className="waveform-inline" />
+              <Waveform bars={28} height={52} className="waveform-inline" intensity={1.2} />
               <ul className="holo-list">
                 <li>Music generation</li>
                 <li>Voice enhancement</li>
@@ -46,20 +57,22 @@ export default function AIMedia() {
                 <li>Audience analytics</li>
               </ul>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="grid-3" style={{ marginTop: 48 }}>
+        <MotionStagger className="grid-3" style={{ marginTop: 48 }}>
           {aiFeatures.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="card">
-              <div className="card-icon">
-                <Icon size={22} strokeWidth={1.75} />
-              </div>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </div>
+            <MotionItem key={title} variants={fadeUp}>
+              <motion.div className="card" whileHover={{ y: -6 }}>
+                <div className="card-icon">
+                  <Icon size={22} strokeWidth={1.75} />
+                </div>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </motion.div>
+            </MotionItem>
           ))}
-        </div>
+        </MotionStagger>
       </div>
     </section>
   )

@@ -6,7 +6,8 @@ import {
   Hexagon,
   Network,
 } from 'lucide-react'
-import { useReveal } from '../hooks/useReveal'
+import { motion } from 'framer-motion'
+import { MotionItem, MotionStagger, fadeUp } from './Motion'
 import './Sections.css'
 
 const features = [
@@ -19,32 +20,41 @@ const features = [
 ]
 
 export default function CreatorFi() {
-  const { ref, className } = useReveal()
-
   return (
     <section id="creatorfi" className="section section-alt">
       <div className="glow-orb glow-orb-primary section-glow-left" />
-      <div className={`container ${className}`} ref={ref}>
-        <div className="section-header">
+      <div className="container">
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.65 }}
+        >
           <span className="section-label">01 · CreatorFi Protocol</span>
           <h2 className="section-title">Monetize Directly. Own Everything.</h2>
           <p className="section-subtitle">
             A decentralized platform where creators launch channels, sell memberships,
             and earn community rewards — without centralized gatekeepers.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid-3">
+        <MotionStagger className="grid-3">
           {features.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="card">
-              <div className="card-icon">
-                <Icon size={22} strokeWidth={1.75} />
-              </div>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-            </div>
+            <MotionItem key={title} variants={fadeUp}>
+              <motion.div
+                className="card"
+                whileHover={{ y: -6, borderColor: 'rgba(198,247,0,0.35)' }}
+              >
+                <div className="card-icon">
+                  <Icon size={22} strokeWidth={1.75} />
+                </div>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </motion.div>
+            </MotionItem>
           ))}
-        </div>
+        </MotionStagger>
       </div>
     </section>
   )

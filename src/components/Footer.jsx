@@ -1,20 +1,21 @@
+import { motion } from 'framer-motion'
 import Waveform from './Waveform'
+import Logo from './Logo'
 import './Footer.css'
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <motion.footer
+      className="footer"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+    >
       <div className="container footer-inner">
         <div className="footer-brand">
           <a href="#hero" className="logo">
-            <span className="logo-mark">
-              <span className="logo-bars">
-                <i /><i /><i /><i />
-              </span>
-            </span>
-            <span className="logo-text">
-              NOISE<span className="logo-dollar">$</span>
-            </span>
+            <Logo variant="full" size={40} animated />
           </a>
           <p>The Decentralized Attention Economy Protocol.</p>
           <Waveform bars={20} height={28} className="waveform-footer" />
@@ -49,6 +50,6 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} $NOISE. All rights reserved.</span>
         <span className="footer-tag">Attention is the new asset class.</span>
       </div>
-    </footer>
+    </motion.footer>
   )
 }

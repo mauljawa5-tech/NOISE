@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import ConnectWallet from './ConnectWallet'
+import Logo from './Logo'
 import './Navbar.css'
 
 const links = [
@@ -40,14 +41,7 @@ export default function Navbar() {
     >
       <div className="container navbar-inner">
         <a href="#hero" className="logo" onClick={() => setOpen(false)}>
-          <span className="logo-mark">
-            <span className="logo-bars">
-              <i /><i /><i /><i />
-            </span>
-          </span>
-          <span className="logo-text">
-            NOISE<span className="logo-dollar">$</span>
-          </span>
+          <Logo variant="full" size={36} animated />
         </a>
 
         <nav className="nav-links desktop-nav">
